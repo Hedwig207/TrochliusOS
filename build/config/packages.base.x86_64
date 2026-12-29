@@ -1,0 +1,9 @@
+# TrochliusOS 基础包（所有 profile 共用）
+# 每一行一个 pacman 软件包，# 开头为注释
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+sudo
+openssh

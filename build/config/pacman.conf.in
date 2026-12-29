@@ -1,0 +1,15 @@
+[options]
+Architecture = @ARCH@
+SigLevel = Never
+ParallelDownloads = 10
+Color
+CheckSpace
+
+[core]
+Server = @MIRROR@/core/os/@ARCH@
+
+[extra]
+Server = @MIRROR@/extra/os/@ARCH@
+
+[multilib]
+Server = @MIRROR@/multilib/os/@ARCH@

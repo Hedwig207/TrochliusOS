@@ -1,0 +1,12 @@
+# TrochliusOS 纯命令行 profile（追加包）
+zsh
+tmux
+vim
+git
+htop
+btop
+tree
+ncdu
+rsync
+net-tools
+terminus-font

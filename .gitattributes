@@ -1,0 +1,5 @@
+# 构建脚本要在 WSL / Linux 侧的 bash 里执行。
+# Windows 检出若把换行转成 CRLF，首行 shebang 会变成 "#!/bin/bash\r"，
+# 执行时报 bad interpreter。这里强制这些文件始终以 LF 检出。
+*.sh text eol=lf
+*.in text eol=lf

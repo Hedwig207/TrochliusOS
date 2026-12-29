@@ -1,0 +1,22 @@
+# 构建产物
+out/
+*.iso
+*.tar.zst
+*.img
+
+# WSL 侧工作目录
+trochlius-work/
+.work/
+
+# 本地运行/调试残留：tmp/ 里是 QEMU 截帧与探测脚本（约 1.8GB），
+# *.log / *.ppm / *.fd 是启动日志、帧缓存与 UEFI 变量盘，都不该进版本库
+tmp/
+build/tmp-*
+*.log
+*.ppm
+*.fd
+
+# 系统杂项
+*.swp
+.DS_Store
+Thumbs.db

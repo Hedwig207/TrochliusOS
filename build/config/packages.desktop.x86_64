@@ -1,0 +1,60 @@
+# TrochliusOS GNOME 桌面 profile（追加包，desktop 模式会同时并入 minimal 工具层）
+# 精选轻量 GNOME 核心（未选装完整 gnome 组，控制体积、加快开机）
+gnome-shell
+gnome-session
+gnome-settings-daemon
+mutter
+gnome-control-center
+nautilus
+# SMB/CIFS 浏览后端：gnome-control-center 已硬依赖 smbclient（libsmbclient.so.0），
+# 但缺 gvfs-smb 时「文件」的「其他位置 → 网络」不会出现 SMB 项，那 30MB 就白装了。
+# 补上后端（约 100KB）让 Windows 共享 / NAS 真正可访问。
+gvfs-smb
+gnome-terminal
+gnome-tweaks
+gnome-keyring
+xdg-desktop-portal-gnome
+xorg-xwayland
+gdm
+# 现代音频栈（PipeWire，比 PulseAudio 轻且现代）
+pipewire
+pipewire-pulse
+wireplumber
+# 电源策略与背光
+power-profiles-daemon
+# 网络管理（GNOME 控制中心原生后端）
+networkmanager
+# 字体（含中文渲染与彩色表情）
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+# 中文输入法：ibus 已随 GNOME 提供（gnome-shell 自动拉起 ibus-daemon），
+# 但缺少引擎时中文用户无法输入中文。libpinyin 是 GNOME 生态的标准拼音引擎，
+# 提供 zh_CN 拼音与 zh_TW 注音，约 50M 体积（压缩后约 12M）
+ibus-libpinyin
+# 默认实用应用（文本编辑 / 计算器 / 压缩包 / 看图 / 文档 / 磁盘 / 系统监视）
+gnome-text-editor
+gnome-calculator
+file-roller
+loupe
+papers
+gnome-disk-utility
+gnome-system-monitor
+# 默认影音：mpv 提供解码内核（复用已装的 ffmpeg，无需额外编解码包），
+# celluloid 是 GTK4/libadwaita 风格前端，与 GNOME 视觉一致
+mpv
+celluloid
+# mDNS 服务发现：geoclue 定位、打印机/共享发现依赖 avahi 守护进程
+avahi
+# 实时调度代理：PipeWire 音频线程与 Mutter KMS 线程申请实时优先级需要它，
+# 缺失会在每次登录刷出大量 "RTKit error / KMS thread high priority" 日志
+rtkit
+# 应用与沙箱（flatpak 未收录：live 镜像内没有可安装的远程应用源，
+# 其依赖链 ostree/libvips 反而占约 20M，需要时用户可自行 pacman -S flatpak）
+firefox
+# Firefox 界面汉化：firefox 本体不含任何界面翻译，中文 UI 由独立的 i18n 语言包提供
+# （约 700K，落点为 /usr/lib/firefox/browser/extensions/langpack-zh-CN@firefox.mozilla.org.xpi）
+firefox-i18n-zh-cn
+fuse2
+# 开机品牌过渡画面（GDM 接管前保留 splash，消除登录前黑屏）
+plymouth
